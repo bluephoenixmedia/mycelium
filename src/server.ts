@@ -63,6 +63,19 @@ export function createMyceliumServer(service: MyceliumService): McpServer {
     },
   );
 
+  server.tool(
+    "mycelium_refresh",
+    "Rebuild the in-memory Mycelium index from disk and return the updated status and fresh commit-sha stamp.",
+    {},
+    async () => {
+      service.rebuild();
+      const res = service.status();
+      return {
+        content: [{ type: "text", text: JSON.stringify(res, null, 2) }],
+      };
+    },
+  );
+
   return server;
 }
 

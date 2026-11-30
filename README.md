@@ -9,6 +9,20 @@ Mycelium implements the `holon-skills` context contract (`query`, `status`, `fet
 - `mycelium_query`: Natural-language BM25 search over all or selected components, returning ranked chunks with source paths and an echoed `stamp`.
 - `mycelium_status`: Reports indexed components, chunk counts, indexed paths, and live git commit-sha freshness against `HEAD`.
 - `mycelium_fetch`: Reads one indexed document whole by repo-relative path, echoing the `stamp`.
+- `mycelium_refresh`: Rebuilds the in-memory index from disk and returns the refreshed status and commit-sha `stamp`.
+
+## CLI Commands
+
+```bash
+# Serve as a stdio MCP server (default)
+node dist/cli.js serve --root /path/to/repo
+
+# Generate or incrementally update a Mycelium site (manifest-diff)
+node dist/cli.js generate --root /path/to/repo --init-config
+
+# Print current index status and freshness JSON
+node dist/cli.js status --root /path/to/repo
+```
 
 ## Quick start
 
